@@ -1,0 +1,872 @@
+admin_audit_log	id	bigint
+admin_audit_log	created_at	timestamp with time zone
+admin_audit_log	actor_id	text
+admin_audit_log	actor_name	text
+admin_audit_log	action	text
+admin_audit_log	target_id	text
+admin_audit_log	summary	text
+admin_audit_log	detail	jsonb
+ai_assist_lessons	id	uuid
+ai_assist_lessons	situation	text
+ai_assist_lessons	draft	text
+ai_assist_lessons	corrected	text
+ai_assist_lessons	note	text
+ai_assist_lessons	created_at	timestamp with time zone
+ai_assist_lessons	source	text
+ai_assist_settings	id	boolean
+ai_assist_settings	enabled	boolean
+ai_assist_settings	tone	text
+ai_assist_settings	persona	text
+ai_assist_settings	playbook	jsonb
+ai_assist_settings	updated_at	timestamp with time zone
+ai_assist_settings	model	text
+ai_assist_settings	temperature	real
+ai_assist_settings	max_tokens	integer
+ai_assist_settings	aggressiveness	smallint
+ai_check_cases	id	uuid
+ai_check_cases	client_message	text
+ai_check_cases	expectation	text
+ai_check_cases	enabled	boolean
+ai_check_cases	created_at	timestamp with time zone
+ai_copilot_notes	id	uuid
+ai_copilot_notes	body	text
+ai_copilot_notes	created_at	timestamp with time zone
+ai_copilot_notes	updated_at	timestamp with time zone
+ai_directives	id	uuid
+ai_directives	body	text
+ai_directives	sort_order	integer
+ai_directives	enabled	boolean
+ai_directives	created_at	timestamp with time zone
+ai_directives	updated_at	timestamp with time zone
+ai_experiment_assignments	experiment_id	uuid
+ai_experiment_assignments	conversation_id	uuid
+ai_experiment_assignments	branch	text
+ai_experiment_assignments	assigned_at	timestamp with time zone
+ai_experiments	id	uuid
+ai_experiments	name	text
+ai_experiments	status	text
+ai_experiments	overrides	jsonb
+ai_experiments	started_at	timestamp with time zone
+ai_experiments	stopped_at	timestamp with time zone
+ai_experiments	winner	text
+ai_followup_settings	id	boolean
+ai_followup_settings	enabled	boolean
+ai_followup_settings	delay_hours	integer
+ai_followup_settings	max_touches	integer
+ai_followup_settings	quiet_start	integer
+ai_followup_settings	quiet_end	integer
+ai_followup_settings	quiet_tz	text
+ai_followup_settings	channels	jsonb
+ai_followup_settings	updated_at	timestamp with time zone
+ai_followup_touches	id	uuid
+ai_followup_touches	conversation_id	uuid
+ai_followup_touches	message_id	uuid
+ai_followup_touches	touch_no	integer
+ai_followup_touches	sent_at	timestamp with time zone
+ai_generation_metrics	id	bigint
+ai_generation_metrics	created_at	timestamp with time zone
+ai_generation_metrics	model	text
+ai_generation_metrics	runtime	text
+ai_generation_metrics	purpose	text
+ai_generation_metrics	outcome	text
+ai_generation_metrics	latency_ms	integer
+ai_generation_metrics	prompt_tokens	integer
+ai_generation_metrics	completion_tokens	integer
+ai_generation_metrics	conversation_id	uuid
+ai_knowledge	id	uuid
+ai_knowledge	title	text
+ai_knowledge	content	text
+ai_knowledge	embedding	USER-DEFINED
+ai_knowledge	enabled	boolean
+ai_knowledge	created_at	timestamp with time zone
+ai_knowledge	updated_at	timestamp with time zone
+ai_logs	id	bigint
+ai_logs	created_at	timestamp with time zone
+ai_logs	level	text
+ai_logs	source	text
+ai_logs	event	text
+ai_logs	message	text
+ai_logs	conversation_id	uuid
+ai_logs	channel_type	text
+ai_logs	meta	jsonb
+ai_manual_corrections	id	uuid
+ai_manual_corrections	created_at	timestamp with time zone
+ai_manual_corrections	conversation_id	uuid
+ai_manual_corrections	channel_id	uuid
+ai_manual_corrections	account_label	text
+ai_manual_corrections	context	text
+ai_manual_corrections	target_role	text
+ai_manual_corrections	target_message	text
+ai_manual_corrections	instruction	text
+app_settings	key	text
+app_settings	value	jsonb
+app_settings	updated_at	timestamp with time zone
+audit_log	id	bigint
+audit_log	created_at	timestamp with time zone
+audit_log	actor_role	text
+audit_log	actor_id	uuid
+audit_log	actor_label	text
+audit_log	action	text
+audit_log	entity_type	text
+audit_log	entity_id	text
+audit_log	details	jsonb
+autopilot_fires	id	uuid
+autopilot_fires	rule_id	uuid
+autopilot_fires	conversation_id	uuid
+autopilot_fires	created_at	timestamp with time zone
+autopilot_rules	id	uuid
+autopilot_rules	manager_id	uuid
+autopilot_rules	name	text
+autopilot_rules	enabled	boolean
+autopilot_rules	sort_order	integer
+autopilot_rules	event	text
+autopilot_rules	config	jsonb
+autopilot_rules	created_at	timestamp with time zone
+autopilot_rules	updated_at	timestamp with time zone
+autopilot_settings	manager_id	uuid
+autopilot_settings	enabled	boolean
+autopilot_settings	updated_at	timestamp with time zone
+broadcast_campaigns	id	uuid
+broadcast_campaigns	created_at	timestamp with time zone
+broadcast_campaigns	updated_at	timestamp with time zone
+broadcast_campaigns	channel_id	uuid
+broadcast_campaigns	context	text
+broadcast_campaigns	base_text	text
+broadcast_campaigns	status	text
+broadcast_campaigns	min_delay_sec	integer
+broadcast_campaigns	max_delay_sec	integer
+broadcast_campaigns	captcha_reply	text
+broadcast_campaigns	not_before	timestamp with time zone
+broadcast_campaigns	consec_errors	integer
+broadcast_campaigns	last_error	text
+broadcast_campaigns	batch_id	uuid
+broadcast_targets	id	uuid
+broadcast_targets	campaign_id	uuid
+broadcast_targets	created_at	timestamp with time zone
+broadcast_targets	updated_at	timestamp with time zone
+broadcast_targets	raw_input	text
+broadcast_targets	resolved_peer_id	text
+broadcast_targets	resolved_title	text
+broadcast_targets	draft_text	text
+broadcast_targets	status	text
+broadcast_targets	error	text
+broadcast_targets	attempts	integer
+broadcast_targets	not_before	timestamp with time zone
+broadcast_targets	sent_at	timestamp with time zone
+channel_jobs	id	uuid
+channel_jobs	channel_id	uuid
+channel_jobs	manager_id	uuid
+channel_jobs	action	text
+channel_jobs	payload	jsonb
+channel_jobs	status	text
+channel_jobs	result	jsonb
+channel_jobs	last_error	text
+channel_jobs	created_at	timestamp with time zone
+channel_jobs	updated_at	timestamp with time zone
+channel_jobs	attempts	integer
+channel_jobs	not_before	timestamp with time zone
+channel_secrets	channel_id	uuid
+channel_secrets	tg_session_enc	text
+channel_secrets	tg_api_id_enc	text
+channel_secrets	tg_api_hash_enc	text
+channel_secrets	wa_state_enc	text
+channel_secrets	token_enc	text
+channel_secrets	updated_at	timestamp with time zone
+channel_secrets	max_session_enc	text
+channels	id	uuid
+channels	manager_id	uuid
+channels	type	text
+channels	name	text
+channels	detail	text
+channels	status	text
+channels	config	jsonb
+channels	created_at	timestamp with time zone
+channels	last_checked_at	timestamp with time zone
+channels	phone	text
+channels	proxy_id	uuid
+channels	session_status	text
+channels	last_error	text
+channels	connected_at	timestamp with time zone
+channels	ingest_paused	boolean
+channels	session_status_changed_at	timestamp with time zone
+channels	manually_stopped	boolean
+cities	id	uuid
+cities	name	text
+cities	name_norm	text
+cities	created_at	timestamp with time zone
+cities	region_id	uuid
+console_schedules	id	uuid
+console_schedules	user_id	text
+console_schedules	label	text
+console_schedules	prompt	text
+console_schedules	schedule	text
+console_schedules	run_minute	integer
+console_schedules	enabled	boolean
+console_schedules	next_run_at	timestamp with time zone
+console_schedules	last_run_at	timestamp with time zone
+console_schedules	last_result	text
+console_schedules	created_at	timestamp with time zone
+console_session_archive	id	uuid
+console_session_archive	user_id	text
+console_session_archive	title	text
+console_session_archive	turns	jsonb
+console_session_archive	created_at	timestamp with time zone
+console_sessions	user_id	text
+console_sessions	turns	jsonb
+console_sessions	updated_at	timestamp with time zone
+contact_avatars	channel_id	uuid
+contact_avatars	contact_handle	text
+contact_avatars	media_blob_id	uuid
+contact_avatars	has_photo	boolean
+contact_avatars	fetched_at	timestamp with time zone
+conversation_ai_memory	conversation_id	uuid
+conversation_ai_memory	summary	text
+conversation_ai_memory	turns_seen	integer
+conversation_ai_memory	updated_at	timestamp with time zone
+conversation_transfers	id	uuid
+conversation_transfers	conversation_id	uuid
+conversation_transfers	from_manager_id	uuid
+conversation_transfers	to_manager_id	uuid
+conversation_transfers	note	text
+conversation_transfers	created_at	timestamp with time zone
+conversations	id	uuid
+conversations	channel_id	uuid
+conversations	manager_id	uuid
+conversations	channel_type	text
+conversations	contact_name	text
+conversations	contact_handle	text
+conversations	last_message	text
+conversations	last_message_at	timestamp with time zone
+conversations	unread	integer
+conversations	meta	jsonb
+conversations	status	text
+conversations	status_updated_at	timestamp with time zone
+conversations	reply_dismissed_at	timestamp with time zone
+conversations	muted	boolean
+conversations	contact_username	text
+conversations	visitor_no	integer
+conversations	status_detail	text
+conversations	created_at	timestamp with time zone
+conversations	lead_code	text
+conversations	conversion_sent_at	timestamp with time zone
+conversations	contact_blocked	boolean
+conversations	contact_name_hidden	boolean
+conversations	ai_autopilot_enabled	boolean
+conversations	ai_paused	boolean
+conversations	ai_handoff_pending	boolean
+conversations	ai_handoff_at	timestamp with time zone
+conversations	ai_enrolled	boolean
+conversations	ai_enrolled_at	timestamp with time zone
+conversations	ai_enrolled_from_message_id	uuid
+conversations	first_message_at	timestamp with time zone
+conversations	god_read_at	timestamp with time zone
+conversations	curator_id	uuid
+conversations	transferred_to_curator_at	timestamp with time zone
+conversations	god_synthetic	boolean
+conversations	traffic_source_id	uuid
+cron_runs	id	bigint
+cron_runs	job	text
+cron_runs	started_at	timestamp with time zone
+cron_runs	duration_ms	integer
+cron_runs	ok	boolean
+cron_runs	error	text
+curator_cities	curator_id	uuid
+curator_cities	city	text
+curator_cities	city_norm	text
+curator_cities	created_at	timestamp with time zone
+deploy_jobs	id	uuid
+deploy_jobs	server_id	uuid
+deploy_jobs	app_id	uuid
+deploy_jobs	deployment_id	uuid
+deploy_jobs	action	text
+deploy_jobs	payload	jsonb
+deploy_jobs	status	text
+deploy_jobs	result	jsonb
+deploy_jobs	last_error	text
+deploy_jobs	created_at	timestamp with time zone
+deploy_jobs	updated_at	timestamp with time zone
+device_push_tokens	id	uuid
+device_push_tokens	manager_id	uuid
+device_push_tokens	platform	text
+device_push_tokens	token	text
+device_push_tokens	app_version	text
+device_push_tokens	created_at	timestamp with time zone
+device_push_tokens	last_used_at	timestamp with time zone
+finance_ad_accounts	id	uuid
+finance_ad_accounts	resource_id	uuid
+finance_ad_accounts	name	text
+finance_ad_accounts	platform	text
+finance_ad_accounts	status	text
+finance_ad_accounts	account_ref	text
+finance_ad_accounts	currency	text
+finance_ad_accounts	note	text
+finance_ad_accounts	created_at	timestamp with time zone
+finance_ad_accounts	updated_at	timestamp with time zone
+finance_ad_accounts	external_enabled	boolean
+finance_ad_accounts	yandex_login	text
+finance_ad_accounts	yandex_token_enc	text
+finance_ad_accounts	last_sync_at	timestamp with time zone
+finance_ad_accounts	sync_error	text
+finance_ad_overrides	account_id	uuid
+finance_ad_overrides	metric	text
+finance_ad_overrides	value	numeric
+finance_ad_overrides	baseline	numeric
+finance_ad_overrides	updated_at	timestamp with time zone
+finance_ad_stats	id	uuid
+finance_ad_stats	account_id	uuid
+finance_ad_stats	period_start	date
+finance_ad_stats	period_end	date
+finance_ad_stats	impressions	bigint
+finance_ad_stats	clicks	bigint
+finance_ad_stats	leads	bigint
+finance_ad_stats	spend	numeric
+finance_ad_stats	note	text
+finance_ad_stats	created_at	timestamp with time zone
+finance_ad_sync_stats	account_id	uuid
+finance_ad_sync_stats	period_start	date
+finance_ad_sync_stats	period_end	date
+finance_ad_sync_stats	impressions	bigint
+finance_ad_sync_stats	clicks	bigint
+finance_ad_sync_stats	leads	bigint
+finance_ad_sync_stats	spend	numeric
+finance_ad_sync_stats	synced_at	timestamp with time zone
+finance_ad_topups	id	uuid
+finance_ad_topups	account_id	uuid
+finance_ad_topups	amount	numeric
+finance_ad_topups	topup_date	date
+finance_ad_topups	note	text
+finance_ad_topups	created_at	timestamp with time zone
+finance_entries	id	uuid
+finance_entries	section_id	uuid
+finance_entries	resource_id	uuid
+finance_entries	title	text
+finance_entries	type	text
+finance_entries	amount	numeric
+finance_entries	status	text
+finance_entries	notes	text
+finance_entries	entry_date	date
+finance_entries	created_at	timestamp with time zone
+finance_entries	updated_at	timestamp with time zone
+finance_entries	vendor	text
+finance_entries	due_date	date
+finance_entries	orig_amount	numeric
+finance_entries	orig_currency	text
+finance_entries	fx_rate	numeric
+finance_entry_tasks	id	uuid
+finance_entry_tasks	entry_id	uuid
+finance_entry_tasks	label	text
+finance_entry_tasks	done	boolean
+finance_entry_tasks	sort_order	integer
+finance_entry_tasks	created_at	timestamp with time zone
+finance_resources	id	uuid
+finance_resources	name	text
+finance_resources	description	text
+finance_resources	currency	text
+finance_resources	archived	boolean
+finance_resources	created_at	timestamp with time zone
+finance_sections	id	uuid
+finance_sections	resource_id	uuid
+finance_sections	name	text
+finance_sections	sort_order	integer
+finance_sections	created_at	timestamp with time zone
+finance_vault_items	id	uuid
+finance_vault_items	resource_id	uuid
+finance_vault_items	category	text
+finance_vault_items	title	text
+finance_vault_items	login	text
+finance_vault_items	secret_enc	text
+finance_vault_items	url	text
+finance_vault_items	extra_enc	text
+finance_vault_items	note	text
+finance_vault_items	tags	ARRAY
+finance_vault_items	favorite	boolean
+finance_vault_items	sort_order	integer
+finance_vault_items	created_at	timestamp with time zone
+finance_vault_items	updated_at	timestamp with time zone
+god_push_subscriptions	id	uuid
+god_push_subscriptions	endpoint	text
+god_push_subscriptions	p256dh	text
+god_push_subscriptions	auth	text
+god_push_subscriptions	user_agent	text
+god_push_subscriptions	created_at	timestamp with time zone
+god_push_subscriptions	last_used_at	timestamp with time zone
+god_settings	key	text
+god_settings	value	text
+god_settings	updated_at	timestamp with time zone
+god_sites	id	uuid
+god_sites	slug	text
+god_sites	title	text
+god_sites	api_key_hash	text
+god_sites	state	jsonb
+god_sites	revision	integer
+god_sites	last_seen_at	timestamp with time zone
+god_sites	created_at	timestamp with time zone
+god_sites	updated_at	timestamp with time zone
+god_sites	ext_label_seq	integer
+god_sites	ext_version	integer
+god_sites	api_key_plain	text
+hosting_apps	id	uuid
+hosting_apps	server_id	uuid
+hosting_apps	name	text
+hosting_apps	repo_url	text
+hosting_apps	branch	text
+hosting_apps	domain	text
+hosting_apps	runtime	text
+hosting_apps	env_encrypted	text
+hosting_apps	port	integer
+hosting_apps	status	text
+hosting_apps	last_error	text
+hosting_apps	created_at	timestamp with time zone
+hosting_apps	updated_at	timestamp with time zone
+hosting_apps	repo_token_encrypted	text
+hosting_apps	agent_notes	text
+hosting_apps	auto_deploy	boolean
+hosting_apps	health_fail_count	integer
+hosting_deploy_logs	id	bigint
+hosting_deploy_logs	deployment_id	uuid
+hosting_deploy_logs	seq	integer
+hosting_deploy_logs	stream	text
+hosting_deploy_logs	line	text
+hosting_deploy_logs	created_at	timestamp with time zone
+hosting_deployments	id	uuid
+hosting_deployments	app_id	uuid
+hosting_deployments	commit_hash	text
+hosting_deployments	status	text
+hosting_deployments	trigger	text
+hosting_deployments	started_at	timestamp with time zone
+hosting_deployments	finished_at	timestamp with time zone
+hosting_deployments	created_at	timestamp with time zone
+hosting_deployments	mode	text
+hosting_deployments	summary	text
+hosting_deployments	site_url	text
+hosting_deployments	tokens_used	integer
+hosting_servers	id	uuid
+hosting_servers	name	text
+hosting_servers	ip_address	text
+hosting_servers	ssh_port	integer
+hosting_servers	auth_type	text
+hosting_servers	ssh_username	text
+hosting_servers	secret_encrypted	text
+hosting_servers	host_fingerprint	text
+hosting_servers	status	text
+hosting_servers	metrics	jsonb
+hosting_servers	last_error	text
+hosting_servers	last_checked_at	timestamp with time zone
+hosting_servers	created_at	timestamp with time zone
+hosting_servers	agent_notes	text
+lead_card_attachments	id	uuid
+lead_card_attachments	lead_card_id	uuid
+lead_card_attachments	author_id	uuid
+lead_card_attachments	kind	text
+lead_card_attachments	media_blob_id	uuid
+lead_card_attachments	message_id	uuid
+lead_card_attachments	file_name	text
+lead_card_attachments	mime	text
+lead_card_attachments	byte_size	bigint
+lead_card_attachments	created_at	timestamp with time zone
+lead_card_comment_revisions	id	uuid
+lead_card_comment_revisions	comment_id	uuid
+lead_card_comment_revisions	previous_body	text
+lead_card_comment_revisions	edited_by	uuid
+lead_card_comment_revisions	edited_by_name	text
+lead_card_comment_revisions	edited_at	timestamp with time zone
+lead_card_comments	id	uuid
+lead_card_comments	lead_card_id	uuid
+lead_card_comments	author_id	uuid
+lead_card_comments	body	text
+lead_card_comments	status	text
+lead_card_comments	created_at	timestamp with time zone
+lead_card_comments	author_name	text
+lead_card_comments	edited_at	timestamp with time zone
+lead_cards	id	uuid
+lead_cards	conversation_id	uuid
+lead_cards	manager_id	uuid
+lead_cards	curator_id	uuid
+lead_cards	full_name	text
+lead_cards	phone	text
+lead_cards	telegram_username	text
+lead_cards	city	text
+lead_cards	address	text
+lead_cards	vacancy	text
+lead_cards	transferred_at	timestamp with time zone
+lead_cards	created_at	timestamp with time zone
+lead_cards	updated_at	timestamp with time zone
+lead_cards	status	text
+lead_cards	previous_status	text
+lead_cards	status_confirmed_at	timestamp with time zone
+lead_cards	status_confirmed_date	date
+lead_cards	archived_at	timestamp with time zone
+lead_cards	deleted_at	timestamp with time zone
+lead_cards	deleted_reason	text
+lead_cards	deleted_by	uuid
+lead_cards	telegram_id	text
+lead_cards	traffic_source_id	uuid
+lead_cards	team_id	uuid
+lead_cards	rework_trashed_at	timestamp with time zone
+lead_notifications	id	uuid
+lead_notifications	recipient_id	uuid
+lead_notifications	lead_card_id	uuid
+lead_notifications	kind	text
+lead_notifications	title	text
+lead_notifications	body	text
+lead_notifications	lead_name	text
+lead_notifications	created_at	timestamp with time zone
+lead_notifications	seen_at	timestamp with time zone
+lead_sla_settings	id	boolean
+lead_sla_settings	archive_after_days	integer
+lead_sla_settings	ignore_alert_days	integer
+lead_sla_settings	awaiting_exit_alert_days	integer
+lead_sla_settings	updated_at	timestamp with time zone
+lead_status_history	id	uuid
+lead_status_history	lead_card_id	uuid
+lead_status_history	curator_id	uuid
+lead_status_history	curator_name	text
+lead_status_history	status	text
+lead_status_history	reason	text
+lead_status_history	created_at	timestamp with time zone
+lead_transfers	id	uuid
+lead_transfers	lead_card_id	uuid
+lead_transfers	from_curator_id	uuid
+lead_transfers	to_curator_id	uuid
+lead_transfers	from_curator_name	text
+lead_transfers	to_curator_name	text
+lead_transfers	initiated_by	uuid
+lead_transfers	initiated_by_role	text
+lead_transfers	created_at	timestamp with time zone
+livechat_pending_leads	id	uuid
+livechat_pending_leads	channel_id	uuid
+livechat_pending_leads	contact_name	text
+livechat_pending_leads	contact_handle	text
+livechat_pending_leads	body	text
+livechat_pending_leads	meta	jsonb
+livechat_pending_leads	resolved	boolean
+livechat_pending_leads	created_at	timestamp with time zone
+livechat_visitor_seq	channel_id	uuid
+livechat_visitor_seq	next_no	integer
+livechat_visitor_seq	updated_at	timestamp with time zone
+login_bans	key	text
+login_bans	strikes	integer
+login_bans	blocked_until	timestamp with time zone
+login_bans	created_at	timestamp with time zone
+login_bans	updated_at	timestamp with time zone
+login_devices	manager_id	uuid
+login_devices	device_key	text
+login_devices	ip	text
+login_devices	user_agent	text
+login_devices	first_seen_at	timestamp with time zone
+login_devices	last_seen_at	timestamp with time zone
+maintenance_settings	id	boolean
+maintenance_settings	fake_502	boolean
+maintenance_settings	updated_at	timestamp with time zone
+manager_scorecards	conversation_id	uuid
+manager_scorecards	score	integer
+manager_scorecards	outcome	text
+manager_scorecards	strengths	text
+manager_scorecards	weaknesses	text
+manager_scorecards	summary	text
+manager_scorecards	turns	integer
+manager_scorecards	created_at	timestamp with time zone
+manager_scorecards	updated_at	timestamp with time zone
+managers	id	uuid
+managers	name	text
+managers	email	text
+managers	password_hash	text
+managers	status	text
+managers	created_at	timestamp with time zone
+managers	session_version	integer
+managers	on_lunch	boolean
+managers	username	text
+managers	temp_password_enc	text
+managers	temp_password_set_at	timestamp with time zone
+managers	role	text
+managers	city	text
+managers	twofa_method	text
+managers	twofa_totp_secret_enc	text
+managers	twofa_telegram_token_enc	text
+managers	twofa_telegram_chat_ids	jsonb
+managers	twofa_backup_codes	jsonb
+managers	twofa_enabled_at	timestamp with time zone
+managers	lunch_started_at	timestamp with time zone
+managers	head_can_edit	boolean
+managers	traffic_source_id	uuid
+managers	telegram_contact	text
+managers	team_id	uuid
+managers	avatar_url	text
+media_blobs	id	uuid
+media_blobs	bytes	bytea
+media_blobs	mime	text
+media_blobs	name	text
+media_blobs	byte_size	integer
+media_blobs	created_at	timestamp with time zone
+media_blobs	file_path	text
+message_edits	id	uuid
+message_edits	message_id	uuid
+message_edits	version	integer
+message_edits	body	text
+message_edits	media_type	text
+message_edits	media_mime	text
+message_edits	media_name	text
+message_edits	media_blob_id	uuid
+message_edits	recorded_at	timestamp with time zone
+messages	id	uuid
+messages	conversation_id	uuid
+messages	direction	text
+messages	body	text
+messages	author	text
+messages	created_at	timestamp with time zone
+messages	provider_message_id	text
+messages	media_type	text
+messages	media_mime	text
+messages	media_name	text
+messages	media_ref	jsonb
+messages	reply_to_message_id	uuid
+messages	reactions	jsonb
+messages	deleted_at	timestamp with time zone
+messages	status	text
+messages	is_autopilot	boolean
+messages	deleted_origin	text
+messages	error_reason	text
+messages	media_blob_id	uuid
+messages	edited_at	timestamp with time zone
+messages	edit_count	integer
+messages	media_understanding	text
+messages	read_at	timestamp with time zone
+messages	client_message_id	uuid
+messenger_clicks	id	uuid
+messenger_clicks	channel_id	uuid
+messenger_clicks	messenger	text
+messenger_clicks	created_at	timestamp with time zone
+migrations	id	integer
+migrations	name	text
+migrations	executed_at	timestamp with time zone
+offhours_counters	name	text
+offhours_counters	n	bigint
+outreach_accounts	id	uuid
+outreach_accounts	label	text
+outreach_accounts	phone	text
+outreach_accounts	api_key_id	uuid
+outreach_accounts	channel_id	uuid
+outreach_accounts	session_enc	text
+outreach_accounts	proxy_enc	text
+outreach_accounts	device_model	text
+outreach_accounts	system_version	text
+outreach_accounts	app_version	text
+outreach_accounts	status	text
+outreach_accounts	spamblock_status	text
+outreach_accounts	spamblock_checked_at	timestamp with time zone
+outreach_accounts	spamblock_until	timestamp with time zone
+outreach_accounts	warmup_stage	text
+outreach_accounts	warmup_day	integer
+outreach_accounts	warmup_started_at	timestamp with time zone
+outreach_accounts	daily_sent	integer
+outreach_accounts	daily_joins	integer
+outreach_accounts	hourly_sent	integer
+outreach_accounts	counters_reset_at	timestamp with time zone
+outreach_accounts	assigned_manager_id	uuid
+outreach_accounts	not_before	timestamp with time zone
+outreach_accounts	last_action_at	timestamp with time zone
+outreach_accounts	last_error	text
+outreach_accounts	created_at	timestamp with time zone
+outreach_accounts	updated_at	timestamp with time zone
+outreach_api_keys	id	uuid
+outreach_api_keys	label	text
+outreach_api_keys	api_id	integer
+outreach_api_keys	api_hash_enc	text
+outreach_api_keys	max_accounts	integer
+outreach_api_keys	status	text
+outreach_api_keys	created_at	timestamp with time zone
+outreach_api_keys	updated_at	timestamp with time zone
+outreach_leads	id	uuid
+outreach_leads	source	text
+outreach_leads	tg_user_id	text
+outreach_leads	username	text
+outreach_leads	phone	text
+outreach_leads	display_name	text
+outreach_leads	raw_text	text
+outreach_leads	forwarded_from	text
+outreach_leads	status	text
+outreach_leads	assigned_manager_id	uuid
+outreach_leads	account_id	uuid
+outreach_leads	contacted_at	timestamp with time zone
+outreach_leads	replied_at	timestamp with time zone
+outreach_leads	created_at	timestamp with time zone
+outreach_leads	updated_at	timestamp with time zone
+outreach_messages	id	uuid
+outreach_messages	lead_id	uuid
+outreach_messages	account_id	uuid
+outreach_messages	direction	text
+outreach_messages	body	text
+outreach_messages	provider_msg_id	text
+outreach_messages	created_at	timestamp with time zone
+proxies	id	uuid
+proxies	manager_id	uuid
+proxies	label	text
+proxies	kind	text
+proxies	host	text
+proxies	port	integer
+proxies	username_enc	text
+proxies	password_enc	text
+proxies	secret_enc	text
+proxies	status	text
+proxies	last_error	text
+proxies	created_at	timestamp with time zone
+proxies	created_by_role	text
+proxies	created_by_manager_id	uuid
+proxies	latency_ms	integer
+proxies	last_checked_at	timestamp with time zone
+push_subscriptions	id	uuid
+push_subscriptions	manager_id	uuid
+push_subscriptions	endpoint	text
+push_subscriptions	p256dh	text
+push_subscriptions	auth	text
+push_subscriptions	user_agent	text
+push_subscriptions	created_at	timestamp with time zone
+push_subscriptions	last_used_at	timestamp with time zone
+quick_replies	id	uuid
+quick_replies	manager_id	uuid
+quick_replies	title	text
+quick_replies	body	text
+quick_replies	sort_order	integer
+quick_replies	created_at	timestamp with time zone
+quick_replies	updated_at	timestamp with time zone
+regions	id	uuid
+regions	name	text
+regions	name_norm	text
+regions	created_at	timestamp with time zone
+regions	aliases	ARRAY
+schema_migrations	filename	text
+schema_migrations	checksum	text
+schema_migrations	applied_at	timestamp with time zone
+site_settings	id	smallint
+site_settings	data	jsonb
+site_settings	updated_at	timestamp with time zone
+source_channels	resource_id	uuid
+source_channels	channel_id	uuid
+source_channels	created_at	timestamp with time zone
+source_deposits	id	uuid
+source_deposits	source_id	uuid
+source_deposits	buyer_id	uuid
+source_deposits	created_by	uuid
+source_deposits	created_by_kind	text
+source_deposits	amount	numeric
+source_deposits	orig_amount	numeric
+source_deposits	orig_currency	text
+source_deposits	fx_rate	numeric
+source_deposits	purpose	text
+source_deposits	status	text
+source_deposits	buyer_note	text
+source_deposits	decided_at	timestamp with time zone
+source_deposits	created_at	timestamp with time zone
+source_group_channels	group_id	uuid
+source_group_channels	channel_id	uuid
+source_groups	id	uuid
+source_groups	name	text
+source_groups	created_at	timestamp with time zone
+source_spend_daily	id	uuid
+source_spend_daily	source_id	uuid
+source_spend_daily	buyer_id	uuid
+source_spend_daily	spend_date	date
+source_spend_daily	spend	numeric
+source_spend_daily	impressions	bigint
+source_spend_daily	clicks	bigint
+source_spend_daily	leads	bigint
+source_spend_daily	note	text
+source_spend_daily	created_at	timestamp with time zone
+source_spend_daily	updated_at	timestamp with time zone
+support_tickets	id	uuid
+support_tickets	created_at	timestamp with time zone
+support_tickets	kind	text
+support_tickets	author_sub	text
+support_tickets	author_name	text
+support_tickets	author_email	text
+support_tickets	author_role	text
+support_tickets	description	text
+support_tickets	attachments	jsonb
+support_tickets	delivery	text
+teams	id	uuid
+teams	name	text
+teams	head_id	uuid
+teams	created_at	timestamp with time zone
+teams	updated_at	timestamp with time zone
+telegram_backfill_watermarks	channel_id	uuid
+telegram_backfill_watermarks	contact_handle	text
+telegram_backfill_watermarks	newest_synced_id	bigint
+telegram_backfill_watermarks	oldest_synced_id	bigint
+telegram_backfill_watermarks	complete	boolean
+telegram_backfill_watermarks	updated_at	timestamp with time zone
+telegram_peers	channel_id	uuid
+telegram_peers	handle	text
+telegram_peers	kind	text
+telegram_peers	peer_id	text
+telegram_peers	access_hash	text
+telegram_peers	updated_at	timestamp with time zone
+telemost_meetings	id	uuid
+telemost_meetings	manager_id	uuid
+telemost_meetings	conversation_id	uuid
+telemost_meetings	conference_id	text
+telemost_meetings	join_url	text
+telemost_meetings	delivered	boolean
+telemost_meetings	created_at	timestamp with time zone
+traffic_sources	id	uuid
+traffic_sources	name	text
+traffic_sources	buyer_id	uuid
+traffic_sources	day_start	smallint
+traffic_sources	day_end	smallint
+traffic_sources	notes	text
+traffic_sources	is_active	boolean
+traffic_sources	created_at	timestamp with time zone
+traffic_sources	updated_at	timestamp with time zone
+traffic_sources	platform_key	text
+traffic_sources	currency	text
+traffic_sources	external_account	text
+traffic_sources	config	jsonb
+traffic_sources	setup_completed	boolean
+trusted_devices	id	uuid
+trusted_devices	manager_id	uuid
+trusted_devices	token_hash	text
+trusted_devices	session_version	integer
+trusted_devices	user_agent	text
+trusted_devices	ip	text
+trusted_devices	created_at	timestamp with time zone
+trusted_devices	last_used_at	timestamp with time zone
+trusted_devices	expires_at	timestamp with time zone
+twofa_challenges	id	uuid
+twofa_challenges	manager_id	uuid
+twofa_challenges	method	text
+twofa_challenges	code_hash	text
+twofa_challenges	attempts	integer
+twofa_challenges	expires_at	timestamp with time zone
+twofa_challenges	created_at	timestamp with time zone
+vacancies	id	uuid
+vacancies	name	text
+vacancies	name_norm	text
+vacancies	active	boolean
+vacancies	created_at	timestamp with time zone
+visitor_push_subscriptions	id	uuid
+visitor_push_subscriptions	channel_id	uuid
+visitor_push_subscriptions	contact_handle	text
+visitor_push_subscriptions	endpoint	text
+visitor_push_subscriptions	p256dh	text
+visitor_push_subscriptions	auth	text
+visitor_push_subscriptions	user_agent	text
+visitor_push_subscriptions	created_at	timestamp with time zone
+visitor_push_subscriptions	last_used_at	timestamp with time zone
+webhook_dead_letter	id	uuid
+webhook_dead_letter	channel_type	text
+webhook_dead_letter	channel_id	uuid
+webhook_dead_letter	contact_handle	text
+webhook_dead_letter	provider_message_id	text
+webhook_dead_letter	payload	jsonb
+webhook_dead_letter	status	text
+webhook_dead_letter	attempts	integer
+webhook_dead_letter	max_attempts	integer
+webhook_dead_letter	last_error	text
+webhook_dead_letter	next_retry_at	timestamp with time zone
+webhook_dead_letter	created_at	timestamp with time zone
+webhook_dead_letter	updated_at	timestamp with time zone
+webhook_dead_letter	resolved_at	timestamp with time zone
+worker_heartbeat	id	boolean
+worker_heartbeat	beaten_at	timestamp with time zone
+worker_heartbeat	started_at	timestamp with time zone
+worker_heartbeat	pid	integer
+worker_heartbeat	hostname	text
